@@ -12,17 +12,26 @@
             integrity="sha256-AlTido85uXPlSyyaZNsjJXeCs07eSv3r43kyCVc8ChI="
             crossorigin="anonymous"></script>
 
-
-    <script>
-        $(document).ready(function(){
-            $("#p1").hover(function(){
-                    alert("Aron Tuur");
+    <script type="text/javascript">
+        $(function() {
+            $('.vihjemull').mouseover(function(e) {
+                var mull = $(this).attr('title');
+                $(this).data('vihje', mull);
+                $(this).attr('title','');
+                $('body').append('<div id="vihje">' + mull + '</div>');
+                $('#vihje').fadeIn(500);
+                $('#vihje').fadeTo(10,0.9);
+            }).mousemove(function(e) {
+                $('#vihje').css('top', e.pageY + 10 );
+                $('#vihje').css('left', e.pageX + 20 );
+            }).mouseout(function() {
+                $(this).attr('title', $(this).data('vihje'));
+                $('#vihje').fadeOut(300, function() {
+                    $(this).remove();
                 });
+            });
         });
     </script>
-
-
-
 
     <script>
         $(document).ready(function()
@@ -38,6 +47,13 @@
                 $('#osa1').animate({'left':'0px'},1000)
                 $(this).hide() ;
                 $('#paremale').show();
+            });
+            $('#erapilt').bind('dblclick', pildiSuurus);
+
+
+            $('#lylita').click(function () {
+                $('#erapilt').unbind('dblclick', pildiSuurus);
+                $(this).val('Topeltklikk on väljas');
             });
         });
         //värvib teksti punaseks
@@ -82,6 +98,13 @@
 
         }
 
+        function pildiSuurus() {
+            if ($('#erapilt').width() < 150) {
+                $('#erapilt').animate({ width: '200px' }, 500);
+            } else {
+                $('#erapilt').animate({ width: '100px' }, 500);
+            }
+        }
 
     </script>
 
@@ -100,19 +123,19 @@
 <nav>
     <ul>
         <li>
-            <a href="index.html">Avaleht</a>
+            <a href="index.html" class="vihjemull" title="Viib lehele, kus on jQuery efektide">Avaleht</a>
         </li>
         <li>
-            <a href="kontakt.html">Kontakt</a>
+            <a href="kontakt.html" class="vihjemull" title="Siit leiad minu e-posti aadressi ja muud kontaktandmed">Kontakt</a>
         </li>
         <li>
-            <a href="tehtud.html">Tehtud tööd</a>
+            <a href="tehtud.html" class="vihjemull" title="Näed, millised tööd olen veebirakenduste tunnis valmis teinud">Tehtud tööd</a>
         </li>
         <li>
-            <a href="lingid.html">Kasulikud lingid</a>
+            <a href="lingid.html" class="vihjemull" title="Kasulike õppematerjalide ja jQuery lehtede lingid">Kasulikud lingid</a>
         </li>
         <li>
-            <a href="meedia.html">Meedia</a>
+            <a href="meedia.html" class="vihjemull" title="Pildid, videod ja muu">Meedia</a>
         </li>
     </ul>
 </nav>
@@ -131,18 +154,38 @@
     <input type="button" value="kuva tekst" onclick="$('#osa1').show(2000, alert('Kohe kuvab tekst'))">
     <div id="koordinadid"></div>
 
+    <section id="juhend">
+        <h2>Kasutusjuhend</h2>
+        <p>
+
+            Vajuta nuppu "paremale", et tekst liiguks paremale.
+            <br>
+            Nupp "vasakule" toob teksti tagasi.
+            <br>
+            Vajuta nuppu "peida tekst" või "kuva tekst", et tekst kaoks või ilmuks.
+            <br>
+            Vii hiir teksti kohale, et see muutuks punaseks.
+            <br>
+            Võta hiirega pildist või tekstist ja lohista seda, all näed koordinaate.
+            <br>
+            Tee topeltklikk tähe pildil, et see suureneks või väheneks
+            <br>
+            Vii hiir menüü linkide kohale, et näha vihjemulli.
+        </p>
+    </section>
 
     <section id="osa2">
         <h2>Ise tehtud pilt</h2>
         <img src="Star.png" alt="Star" id="erapilt">
         <input type="button" value="TÄNA ON" onclick="tanaOn()">
+        <input type="button" value="Lülita topeltklikk välja" id="lylita">
         <div id="vastus"></div>
     </section>
 </main>
 <!--jalus-->
 <footer>
     <div>
-        <p id="p1">Aron Tuur</p>
+        <p>Aron Tuur</p>
     </div>
 </footer>
 

@@ -52,7 +52,10 @@ section#osa4{
     border: 3px solid purple;
     margin: 5px;
     background-color:yellow;
+
+
 }
+
 section#osa5{
     padding: 5%;
     border: 3px solid red;
@@ -116,4 +119,59 @@ section#muusika{
 section#kaart{
     border: 3px solid blue;
     padding: 5%;
+}
+
+#juhend {
+    width: 60%;
+    margin: 40px;
+    padding: 15px 25px;
+    background-color: #5d00ff;
+    border: 3px solid #00ffd0;
+    border-radius: 10px;
+}
+
+ nav ul {
+      margin: 0;
+      padding: 0;
+
+  }
+nav ul li ul {
+    list-style-type: none;
+    width: 200px;
+}
+nav a {
+    display: inline-block;
+    border-bottom: 1px solid #fff;
+    text-decoration: none;
+    background: #990075;
+    color: #fff;
+    padding: 0.3em;
+}
+nav li {
+    display: inline-block;
+}
+.hover {
+    background: #3C9;
+    font-weight: 700;
+}
+#menyy{
+    display:inline;
+
+}
+
+{
+    font-family:arial;
+    font-size:12px;
+}
+a {
+    text-decoration:none;
+}
+/* vihjemull */
+#vihje {
+    position:absolute;
+    z-index:9999;
+    color: #80f35a;
+    font-size:17px;
+    background-color: rgb(15, 65, 237);
+    padding:5px 25px;
 }
